@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prathmesh Kumbharkar | Cybersecurity Portfolio</title>
+<style>
+  :root {
+    --green: #00ff41;
+    --green-dim: #00c832;
+    --green-muted: #1a4a1a;
+    --green-faint: #0a1f0a;
+    --dark: #080808;
+    --card-bg: #0f0f0f;
+    --card-border: #1a2e1a;
+    --text-muted: #5a8a5a;
+    --text-mid: #3a6a3a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--dark);
+    color: var(--green);
+    font-family: 'Courier New', Courier, monospace;
+    line-height: 1.7;
+  }
+  a { color: var(--green-dim); text-decoration: none; }
+  a:hover { color: var(--green); text-decoration: underline; }
+
+  /* NAV */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: #0a0a0a;
+    border-bottom: 1px solid var(--card-border);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 40px;
+    flex-wrap: wrap; gap: 10px;
+  }
+  .nav-logo { font-size: 14px; color: var(--green); letter-spacing: 1px; }
+  .nav-logo span { color: var(--text-muted); }
+  .nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+  .nav-links a {
+    font-size: 12px; color: var(--text-muted);
+    padding: 5px 12px; border: 1px solid transparent;
+    border-radius: 4px; transition: all 0.2s;
+  }
+  .nav-links a:hover {
+    color: var(--green); border-color: var(--green-muted);
+    background: var(--green-faint); text-decoration: none;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 90vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 40px;
+    max-width: 900px; margin: 0 auto;
+    position: relative;
+  }
+  .hero-pre { font-size: 12px; color: var(--text-muted); margin-bottom: 16px; }
+  .hero-pre span { color: var(--green-dim); }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 400; letter-spacing: -1px;
+    line-height: 1.15; margin-bottom: 16px;
+  }
+  .hero h1 em { color: var(--green-dim); font-style: normal; }
+  .hero-sub {
+    font-size: 14px; color: var(--text-muted);
+    max-width: 540px; margin-bottom: 32px;
+  }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+  .badge {
+    font-size: 11px; padding: 4px 12px;
+    border: 1px solid var(--card-border);
+    border-radius: 3px; color: var(--text-muted);
+    background: var(--green-faint);
+  }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Courier New', monospace;
+    font-size: 12px; padding: 10px 20px;
+    border-radius: 4px; cursor: pointer;
+    transition: all 0.2s; display: inline-block;
+  }
+  .btn-primary {
+    background: var(--green); color: #000;
+    border: 1px solid var(--green); font-weight: 700;
+  }
+  .btn-primary:hover { background: var(--green-dim); border-color: var(--green-dim); text-decoration: none; color: #000; }
+  .btn-outline {
+    background: transparent; color: var(--green-dim);
+    border: 1px solid var(--card-border);
+  }
+  .btn-outline:hover { border-color: var(--green-dim); background: var(--green-faint); text-decoration: none; color: var(--green); }
+  .cursor { animation: blink 1s step-end infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  /* SECTIONS */
+  section { padding: 80px 40px; max-width: 900px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; color: var(--text-muted);
+    letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-label::before { content: "$ "; color: var(--green-dim); }
+  h2 {
+    font-size: 22px; font-weight: 400;
+    color: var(--green); margin-bottom: 32px;
+    border-bottom: 1px solid var(--card-border);
+    padding-bottom: 12px;
+  }
+  .divider { border: none; border-top: 1px solid var(--card-border); margin: 0; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .about-block p { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+  .info-list { list-style: none; }
+  .info-list li {
+    font-size: 12px; color: var(--text-muted);
+    padding: 8px 0; border-bottom: 1px solid var(--card-border);
+    display: flex; gap: 12px;
+  }
+  .info-list li .label { color: var(--text-mid); min-width: 90px; }
+  .info-list li .val { color: var(--green-dim); }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px; padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .project-card:hover { border-color: var(--green-muted); }
+  .project-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 10px; }
+  .project-num { font-size: 10px; color: var(--text-mid); }
+  .project-status {
+    font-size: 10px; padding: 2px 8px;
+    border-radius: 3px; border: 1px solid;
+  }
+  .status-live { border-color: var(--green-muted); color: var(--green-dim); background: var(--green-faint); }
+  .status-wip { border-color: #3a3a1a; color: #8a8a3a; background: #1a1a0a; }
+  .project-title { font-size: 14px; color: var(--green); margin-bottom: 8px; }
+  .project-desc { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 10px; color: var(--text-mid);
+    border: 1px solid var(--text-mid);
+    padding: 2px 8px; border-radius: 3px;
+  }
+
+  /* SKILLS */
+  .skills-sections { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .skill-group-title { font-size: 11px; color: var(--text-mid); letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase; }
+  .skill-list { list-style: none; }
+  .skill-list li {
+    font-size: 12px; color: var(--text-muted);
+    padding: 6px 0; border-bottom: 1px solid var(--card-border);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .skill-list li::before { content: "▸"; color: var(--green-dim); font-size: 10px; }
+
+  /* CERTS */
+  .cert-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px; padding: 18px 20px;
+    margin-bottom: 12px;
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 16px; flex-wrap: wrap;
+  }
+  .cert-name { font-size: 14px; color: var(--green); margin-bottom: 4px; }
+  .cert-issuer { font-size: 12px; color: var(--text-muted); }
+  .cert-year { font-size: 12px; color: var(--text-mid); white-space: nowrap; }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+  .contact-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 8px; padding: 16px 20px;
+    transition: border-color 0.2s;
+  }
+  .contact-card:hover { border-color: var(--green-muted); }
+  .contact-platform { font-size: 10px; color: var(--text-mid); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+  .contact-val { font-size: 12px; color: var(--green-dim); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--card-border);
+    padding: 24px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px;
+    font-size: 11px; color: var(--text-muted);
+  }
+  footer span { color: var(--text-mid); }
+
+  /* SCANLINE EFFECT */
+  body::after {
+    content: '';
+    position: fixed; top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.04) 2px,
+      rgba(0,0,0,0.04) 4px
+    );
+    pointer-events: none; z-index: 9999;
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 12px 20px; }
+    .hero { padding: 60px 20px; }
+    section { padding: 60px 20px; }
+    .about-grid { grid-template-columns: 1fr; }
+    footer { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo"><span>~/</span>prathmesh</div>
+  <div class="nav-links">
+    <a href="#about">about</a>
+    <a href="#projects">projects</a>
+    <a href="#skills">skills</a>
+    <a href="#certs">certs</a>
+    <a href="#contact">contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <p class="hero-pre"><span>prathmesh@cyberlab</span>:~$ whoami</p>
+  <h1>Prathmesh<br><em>Kumbharkar</em></h1>
+  <p class="hero-sub">Cybersecurity analyst focused on DFIR, SOC operations, and threat detection. Building real-world security projects from Pune, India.<span class="cursor">_</span></p>
+  <div class="hero-badges">
+    <span class="badge">Digital Forensics</span>
+    <span class="badge">Incident Response</span>
+    <span class="badge">SOC Analysis</span>
+    <span class="badge">MITRE ATT&amp;CK</span>
+    <span class="badge">Penetration Testing</span>
+    <span class="badge">Threat Hunting</span>
+  </div>
+  <div class="hero-cta">
+    <a href="#projects" class="btn btn-primary">./view_projects</a>
+    <a href="mailto:kumbharkar762@gmail.com" class="btn btn-outline">./contact_me</a>
+    <a href="https://github.com/ThePrathm" target="_blank" class="btn btn-outline">./github</a>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">cat about.txt</p>
+  <h2>About me</h2>
+  <div class="about-grid">
+    <div class="about-block">
+      <p>Entry-level cybersecurity professional with around 5 months of hands-on experience, including a 3-month internship and roles at Infotact Solution.</p>
+      <p>Passionate about Digital Forensics &amp; Incident Response (DFIR), SOC operations, and building realistic security projects that demonstrate real investigation skills.</p>
+      <p>Currently pursuing an M.Sc in Cyber Security (2025–2027) at Suryadatta International Institute of Cyber Security, Pune. Active on TryHackMe and GitHub.</p>
+    </div>
+    <div>
+      <ul class="info-list">
+        <li><span class="label">Status</span><span class="val">Open to work</span></li>
+        <li><span class="label">Location</span><span class="val">Pune, India</span></li>
+        <li><span class="label">Education</span><span class="val">M.Sc Cyber Security (2025–2027)</span></li>
+        <li><span class="label">Experience</span><span class="val">5 months hands-on</span></li>
+        <li><span class="label">GitHub</span><span class="val"><a href="https://github.com/ThePrathm" target="_blank">ThePrathm</a></span></li>
+        <li><span class="label">TryHackMe</span><span class="val"><a href="https://tryhackme.com/p/ThePrathm" target="_blank">ThePrathm</a></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <p class="section-label">ls -la ./projects/</p>
+  <h2>Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <span class="project-num">01</span>
+        <span class="project-status status-live">live</span>
+      </div>
+      <div class="project-title">Windows DFIR Investigation</div>
+      <div class="project-desc">Simulated intrusion scenario (Case #FIR-2026-0042). Includes Volatility 3 memory forensics, MITRE ATT&amp;CK mapping, IOC extraction, browser &amp; USB forensics.</div>
+      <div class="project-tags">
+        <span class="tag">DFIR</span>
+        <span class="tag">Volatility 3</span>
+        <span class="tag">ATT&amp;CK</span>
+        <span class="tag">IOC</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <span class="project-num">02</span>
+        <span class="project-status status-live">live</span>
+      </div>
+      <div class="project-title">SOC Investigation Lab</div>
+      <div class="project-desc">Case SOC-2026-0523. Simulated brute force and SQL injection attack. Includes Windows Event Logs, SIEM analysis with Splunk, and a full incident response report.</div>
+      <div class="project-tags">
+        <span class="tag">SOC</span>
+        <span class="tag">Splunk</span>
+        <span class="tag">SIEM</span>
+        <span class="tag">IR Report</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <span class="project-num">03</span>
+        <span class="project-status status-wip">coming soon</span>
+      </div>
+      <div class="project-title">Network Packet Analysis</div>
+      <div class="project-desc">Wireshark-based deep-dive into suspicious traffic patterns, protocol anomalies, and network-level IOC identification.</div>
+      <div class="project-tags">
+        <span class="tag">Wireshark</span>
+        <span class="tag">PCAP</span>
+        <span class="tag">Network</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <span class="project-num">04</span>
+        <span class="project-status status-wip">coming soon</span>
+      </div>
+      <div class="project-title">Vulnerability Assessment Report</div>
+      <div class="project-desc">Full penetration test on intentionally vulnerable VMs. Covers reconnaissance, exploitation, and professional reporting using Nmap and Metasploit.</div>
+      <div class="project-tags">
+        <span class="tag">Nmap</span>
+        <span class="tag">Metasploit</span>
+        <span class="tag">Kali Linux</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <span class="project-num">05</span>
+        <span class="project-status status-wip">coming soon</span>
+      </div>
+      <div class="project-title">Python Security Automation</div>
+      <div class="project-desc">Collection of security scripts: port scanner, log parser, IOC extractor, and password auditing tool built with Python.</div>
+      <div class="project-tags">
+        <span class="tag">Python</span>
+        <span class="tag">Automation</span>
+        <span class="tag">Scripting</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-card-top">
+        <span class="project-num">06</span>
+        <span class="project-status status-wip">coming soon</span>
+      </div>
+      <div class="project-title">CTF Writeups</div>
+      <div class="project-desc">Documented solutions from TryHackMe challenges covering web exploitation, forensics, privilege escalation, and reverse engineering.</div>
+      <div class="project-tags">
+        <span class="tag">TryHackMe</span>
+        <span class="tag">CTF</span>
+        <span class="tag">Web</span>
+        <span class="tag">Forensics</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">cat skills.json</p>
+  <h2>Skills &amp; tools</h2>
+  <div class="skills-sections">
+    <div>
+      <p class="skill-group-title">Offensive</p>
+      <ul class="skill-list">
+        <li>Nmap</li>
+        <li>Metasploit</li>
+        <li>Burp Suite</li>
+        <li>OWASP ZAP</li>
+        <li>Kali Linux</li>
+      </ul>
+    </div>
+    <div>
+      <p class="skill-group-title">Defensive / DFIR</p>
+      <ul class="skill-list">
+        <li>Volatility 3</li>
+        <li>Wireshark</li>
+        <li>Splunk (SIEM)</li>
+        <li>Windows Event Logs</li>
+        <li>IOC Analysis</li>
+      </ul>
+    </div>
+    <div>
+      <p class="skill-group-title">Frameworks</p>
+      <ul class="skill-list">
+        <li>MITRE ATT&amp;CK</li>
+        <li>Cyber Kill Chain</li>
+        <li>NIST IR Framework</li>
+        <li>OWASP Top 10</li>
+      </ul>
+    </div>
+    <div>
+      <p class="skill-group-title">Programming</p>
+      <ul class="skill-list">
+        <li>Python</li>
+        <li>Bash Scripting</li>
+        <li>PowerShell</li>
+        <li>Linux CLI</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CERTS -->
+<section id="certs">
+  <p class="section-label">ls ./certifications/</p>
+  <h2>Education &amp; certifications</h2>
+
+  <div class="cert-card">
+    <div>
+      <div class="cert-name">M.Sc Cyber Security</div>
+      <div class="cert-issuer">Suryadatta International Institute of Cyber Security, Pune</div>
+    </div>
+    <div class="cert-year">2025 – 2027</div>
+  </div>
+
+  <div class="cert-card">
+    <div>
+      <div class="cert-name">TryHackMe — Active Learner</div>
+      <div class="cert-issuer">Practical labs: SOC, DFIR, Web Exploitation, Privilege Escalation &amp; more</div>
+    </div>
+    <div class="cert-year">Ongoing</div>
+  </div>
+
+  <div class="cert-card">
+    <div>
+      <div class="cert-name">College Certifications</div>
+      <div class="cert-issuer">Additional certifications to be updated soon</div>
+    </div>
+    <div class="cert-year">2024 – 2025</div>
+  </div>
+
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">cat contact.txt</p>
+  <h2>Contact</h2>
+  <div class="contact-grid">
+    <a href="mailto:kumbharkar762@gmail.com" class="contact-card">
+      <div class="contact-platform">Email</div>
+      <div class="contact-val">kumbharkar762@gmail.com</div>
+    </a>
+    <a href="https://www.linkedin.com/in/prathmesh-kumbharkar-957389388/" target="_blank" class="contact-card">
+      <div class="contact-platform">LinkedIn</div>
+      <div class="contact-val">prathmesh-kumbharkar</div>
+    </a>
+    <a href="https://github.com/ThePrathm" target="_blank" class="contact-card">
+      <div class="contact-platform">GitHub</div>
+      <div class="contact-val">github.com/ThePrathm</div>
+    </a>
+    <a href="https://tryhackme.com/p/ThePrathm" target="_blank" class="contact-card">
+      <div class="contact-platform">TryHackMe</div>
+      <div class="contact-val">tryhackme.com/p/ThePrathm</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span>prathmesh@cyberlab:~$</span>
+  <span>Prathmesh Kumbharkar &copy; 2026</span>
+  <span id="ft-time"></span>
+</footer>
+
+<script>
+  function updateTime() {
+    document.getElementById('ft-time').textContent = new Date().toLocaleTimeString();
+  }
+  updateTime();
+  setInterval(updateTime, 1000);
+</script>
+</body>
+</html>
